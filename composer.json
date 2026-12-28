@@ -1,23 +1,23 @@
 {
     "name": "webexmachina/contao-matomo-analytics",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Contao Matomo Analytics Bundle",
     "type": "contao-bundle",
     "license": "Apache-2.0",
-    "website" : "https://www.webexmachina.fr/",
+    "website": "https://www.webexmachina.fr/",
     "authors": [
         {
             "name": "Web ex Machina",
             "homepage": "https://www.webexmachina.fr",
-            "role":"Developer"
+            "role": "Developer"
         }
     ],
     "require": {
-        "php": "^8.2",
-        "contao/core-bundle": "5.*",
+        "php": "^8.3",
+        "contao/core-bundle": "^5.7",
         "webexmachina/contao-utils": "^2.2"
     },
-    "autoload":{
+    "autoload": {
         "psr-4": {
             "WEM\\MatomoBundle\\": "src/"
         }
@@ -26,9 +26,10 @@
         "rector": "vendor/bin/rector p --ansi",
         "rector-dry": "vendor/bin/rector p --dryrun --ansi",
         "check-cs": "vendor/bin/ecs check --ansi",
-        "fix-cs": "vendor/bin/ecs check --fix --ansi"
+        "fix-cs": "vendor/bin/ecs check --fix --ansi",
+        "test": "vendor/bin/phpunit"
     },
-    "extra":{
+    "extra": {
         "contao-manager-plugin": "WEM\\MatomoBundle\\ContaoManager\\Plugin"
     },
     "config": {
@@ -47,6 +48,12 @@
         "contao/easy-coding-standard": "@stable",
         "rector/rector": "@stable",
         "phpstan/phpstan": "@stable",
-        "contao/contao-rector": "dev-main"
+        "contao/contao-rector": "dev-main",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WEM\\MatomoBundle\\Tests\\": "tests/"
+        }
     }
 }

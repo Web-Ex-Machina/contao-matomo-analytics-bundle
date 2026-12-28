@@ -1,0 +1,15 @@
+<!-- Matomo -->
+<script{% if nonce %} nonce="{{ nonce }}"{% endif %}>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u={{ (url ~ '/')|json_encode|raw }};
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', {{ site_id|json_encode|raw }}]);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript><p><img referrerpolicy="no-referrer-when-downgrade" src="{{ url }}/matomo.php?idsite={{ site_id }}&amp;rec=1" alt=""></p></noscript>
+<!-- End Matomo Code -->

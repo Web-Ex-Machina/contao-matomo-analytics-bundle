@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.1">
+    <file>
+        <body>
+            <trans-unit id="tl_user.matomo_legend">
+                <target>Matomo statistics</target>
+            </trans-unit>
+
+            <trans-unit id="tl_user.matomo_sites.0">
+                <target>Allowed sites</target>
+            </trans-unit>
+            <trans-unit id="tl_user.matomo_sites.1">
+                <target>Root pages whose Matomo statistics can be viewed.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
