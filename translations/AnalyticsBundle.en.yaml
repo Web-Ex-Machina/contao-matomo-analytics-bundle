@@ -48,3 +48,6 @@ user_language:
   nb_visits_converted: 'Conversion rate'
 contao_title: 'Site audience analysis:'
 contao_headline: 'Site audience analysis:'
+error:
+  unavailable: 'Matomo cannot be reached right now. Statistics will be back as soon as the instance answers again.'
+  sites_unavailable: 'Could not load the Matomo site list: %error%'

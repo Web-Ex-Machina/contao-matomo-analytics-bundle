@@ -12,53 +12,53 @@ declare(strict_types=1);
 
 namespace WEM\MatomoBundle\EventListener\DataContainer;
 
+use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
+use Contao\DataContainer;
+use Contao\Message;
 use Contao\PageModel;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
-use WEM\UtilsBundle\Classes\Encryption;
+use Symfony\Contracts\Translation\TranslatorInterface;
+use WEM\MatomoBundle\Exception\MatomoUnavailableException;
+use WEM\MatomoBundle\Service\MatomoWrapper;
 
 readonly class ModuleContainer
 {
     public function __construct(
-        private Encryption $encryption,
-        private HttpClientInterface $client
-    ) {
+        private MatomoWrapper $matomo,
+        private TranslatorInterface $translator,
+    ) {}
 
-    }
-
-    public function getWebsites(): array
+    #[AsCallback(table: 'tl_page', target: 'fields.analytics_remote_id.options')]
+    public function getWebsites(?DataContainer $dc = null): array
     {
-
-        $objContent = PageModel::findById($GLOBALS['_GET']['id']);
-        // TODO : Best solution for recup the data ?
-
-        if ($objContent->analytics_remote_api_key !== '' && filter_var($objContent->analytics_remote_url, FILTER_VALIDATE_URL) !== false){
-            $list = [];
-            try {
-                $response = $this->client->request(
-                    'POST',
-                    $objContent->analytics_remote_url . '/index.php',
-                    [
-                        'query' => [
-                            'module' => 'API',
-                            'method' => 'SitesManager.getSitesWithAtLeastViewAccess',
-                            'format' => 'JSON',
-                            'token_auth' => $this->encryption->decrypt_b64($objContent->analytics_remote_api_key),
-                        ],
-                    ],
-                );
-
-                foreach ($response->toArray() as $value) {
-                    $list[$value['idsite']] = $value['name'];
-                }
-
-                return $list;
-
-            } catch (\Exception $e) {
-                return [0 => $e->getMessage()];
-            }
-
+        if (! $dc?->id || null === ($page = PageModel::findById($dc->id))) {
+            return [];
         }
 
-        return [];
+        try {
+            return $this->matomo->getSites($page);
+        } catch (MatomoUnavailableException $e) {
+            Message::addError($this->translator->trans('error.sites_unavailable', ['%error%' => $e->getMessage()], 'AnalyticsBundle'));
+
+            // Keep the saved site selectable while Matomo is down
+            $current = (string) $page->analytics_remote_id;
+
+            return $current !== '' ? [$current => $current] : [];
+        }
+    }
+
+    /**
+     * Root pages, used to grant Matomo access per site to users and groups.
+     */
+    #[AsCallback(table: 'tl_user', target: 'fields.matomo_sites.options')]
+    #[AsCallback(table: 'tl_user_group', target: 'fields.matomo_sites.options')]
+    public function getRootPages(): array
+    {
+        $options = [];
+
+        foreach (PageModel::findBy(["tl_page.type IN ('root', 'rootfallback')"], [], ['order' => 'tl_page.sorting']) ?? [] as $root) {
+            $options[$root->id] = $root->title . ($root->dns ? ' (' . $root->dns . ')' : '');
+        }
+
+        return $options;
     }
 }

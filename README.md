@@ -3,7 +3,7 @@
 The Contao Matomo Analytics Bundle integrates Matomo (formerly Piwik) analytics directly into your Contao CMS backend using an external instance.
 
 > [!WARNING]
-> This bundle is not compatible with Contao 4
+> Version 2 requires Contao 5.7 and PHP 8.3. Use version 1 for older Contao 5 sites. Not compatible with Contao 4.
 
 ## Features
 
@@ -11,11 +11,15 @@ The Contao Matomo Analytics Bundle integrates Matomo (formerly Piwik) analytics 
 - **Seamless Matomo Integration**: Connect your Contao website to your Matomo analytics instance
 - **Backend Dashboard**: View key analytics metrics directly in your Contao backend
 - **Support for Multiple Websites** : Each root page can be associated with a different Matomo instance and/or website.
+- **Works with every page layout**: legacy layouts and the Contao 5.7 Twig page layouts, CSP-ready (nonce + Matomo host allowed automatically).
+- **Per-site access rights**: choose which root pages each user or group may see statistics for.
+- **API key kept secret**: stored encrypted, masked in the form, and sent to Matomo in the POST body (never in a URL).
+- **Matomo outages handled**: short timeouts, errors logged, and a clear message in the backend instead of a crash.
 
 ## Requirements
 
-- PHP 8.2 or higher
-- Contao 5.x
+- PHP 8.3 or higher
+- Contao 5.7
 - A running Matomo instance with API access
 - Matomo API token with sufficient permissions
 
@@ -47,7 +51,16 @@ composer require webexmachina/contao-matomo-analytics
 3. Configure the Matomo analytics settings for the page:
    - Matomo URL: The URL of your Matomo instance (e.g., https://analytics.example.com)
    - Matomo API Key: Your Matomo API authentication token
-4. Save the configuration, after the refresh, the list will propose all the available websites choose one and save. 
+4. Save the configuration, after the refresh, the list will propose all the available websites choose one and save.
+
+### Access rights
+
+Administrators see the statistics of every site. Other users need:
+
+1. The **Matomo statistics → Allowed sites** permission (user or user group, "extend"/"custom" rights) listing the root pages they may view.
+2. To edit the Matomo settings of a root page, the `tl_page` Matomo fields must be allowed in the group's "Allowed fields" (`alexf`).
+
+The tracking code is not added in the frontend preview.
 
 ## Usage
 

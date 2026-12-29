@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Contao\CoreBundle\DataContainer\PaletteManipulator;
-use WEM\MatomoBundle\EventListener\DataContainer\ModuleContainer;
 use WEM\UtilsBundle\Classes\Encryption;
 
 $GLOBALS['TL_DCA']['tl_page']['fields']['analytics_remote_url'] = [
+    'exclude' => true,
     'inputType' => 'text',
     "required" => false,
     'eval' => [
@@ -19,9 +19,9 @@ $GLOBALS['TL_DCA']['tl_page']['fields']['analytics_remote_url'] = [
 $GLOBALS['TL_DCA']['tl_page']['fields']['analytics_remote_id'] = [
     'exclude' => true,
     "required" => false,
-    'options_callback' => [ModuleContainer::class, 'getWebsites'],
     'inputType' => 'select',
     'eval' => [
+        'includeBlankOption' => true,
         'tl_class' => 'w50'
     ],
     'sql' => "varchar(255) NOT NULL default ''",
@@ -34,6 +34,7 @@ $GLOBALS['TL_DCA']['tl_page']['fields']['analytics_remote_api_key'] = [
     'load_callback' => [[Encryption::class, 'decrypt_b64']],
     'save_callback' => [[Encryption::class, 'encrypt_b64']],
     'eval' => [
+        'hideInput' => true,
         'tl_class' => 'w50'
     ],
     'sql' => "varchar(255) NOT NULL default ''",

@@ -48,3 +48,6 @@ user_language:
   nb_visits_converted: 'Taux de conversion'
 contao_title: 'Analyse d’audience du site :'
 contao_headline: 'Analyse d’audience du site :'
+error:
+  unavailable: 'Matomo ne répond pas pour le moment. Les statistiques reviendront dès que l’instance sera de nouveau disponible.'
+  sites_unavailable: 'Impossible de charger la liste des sites Matomo : %error%'
